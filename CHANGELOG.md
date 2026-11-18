@@ -3,6 +3,16 @@
 버전은 `pom.xml` + `Extension.java`(SimpleVersion) 동기. 규칙은 CLAUDE.md의 "업데이트 규칙" 참고.
 (0.4.2 이전 이력은 소급 정리한 것 — 이후 버전부터는 업데이트 시점에 기록할 것)
 
+## 0.13.0
+
+- **추가** 이벤트 `chf_block_destroy`(block · blockdata · newdata · location · world · drops) — Paper `BlockDestroyEvent` 래핑 · **취소 가능** · 프리필터 block(macro) · world(string match)
+  - 언제: 서버가 `Level.destroyBlock` 으로 블록을 부수려 할 때 — 받침을 잃은 식물(덤불 · 꽃) · 압력판이 블록 갱신으로 떨어질 때 · 피스톤 · `/setblock … destroy`
+  - 플레이어가 부수는 것은 안 온다(`block_break` 몫) · 캔슬하면 블록이 그대로 남고 소리 · 입자 · 드롭이 없다
+  - 왜: 하네스 별의별난연구소_3화 철조망(달콤한 열매 덤불 age 2 · 3 · 중형 무게 압력판)을 돌 · 공중 위에 둬도 이웃 갱신으로 안 떨어지게 (🙋 «chfeatures에 블럭 업데이트 이벤트를 추가해야 할거야» · 하네스 `design/철조망` D14 · D20)
+  - 설계 결정: `BlockPhysicsEvent` 를 쓰지 않는다 — 리스너가 하나라도 있으면 Paper 가 서버 전체의 모든 블록 변경마다 이벤트 객체를 만든다(`MinecraftServer` 틱마다 `hasPhysicsEvent` 를 리스너 수로 다시 셈) · `BlockDestroyEvent` 는 블록이 실제로 부서질 때만 불린다
+  - 덤불 생존 검사(`VegetationBlock.updateShape`)가 공기를 돌려주면 `Block.updateOrDestroy` → `destroyBlock` 으로 이어진다는 것은 바닐라 본문 추정 — 인게임 확인 대기(하네스 T1)
+  - 위치는 `MCLocation` 으로 넘겨 @api 쪽은 Bukkit 참조 0(핵심 제약 1)
+
 ## 0.12.0
 
 - **추가** `chf_collision_top(world, x1, y1, z1, x2, y2, z2)` → double 또는 null — 상자(축 정렬)와 겹치는 블록 **충돌 모양** 중 가장 높은 윗면 y · 안 겹치면 null

@@ -43,7 +43,10 @@ GitHub `kwangsoo-assemble/CHextension_CHFeatures`(공개 · MIT · 2026-10-12) �
 4. 이벤트: Bukkit Listener는 ChfListener에 격리, @api AbstractEvent(ChfEvents)는 Bukkit 참조 0,
    Extension.onStartup에서 try/catch(Throwable) 등록. json-api엔 확장 이벤트 원래 미포함(정상)
 
-## 함수 인벤토리 (0.12.0 기준, 상세 이력은 CHANGELOG.md)
+## 함수 인벤토리 (0.13.0 기준, 상세 이력은 CHANGELOG.md)
+
+- 블록 부서짐(0.13.0): 이벤트 `chf_block_destroy`(block/blockdata/newdata/location/world/drops · **cancel 가능** · 프리필터 block · world) —
+  Paper BlockDestroyEvent · 받침 잃은 식물 · 압력판 · 피스톤 · /setblock destroy · 플레이어 부수기는 안 옴 · 물리 이벤트 대신(서버 전체 비용 없음)
 
 - 블록 충돌(0.12.0): `chf_collision_top(world, x1, y1, z1, x2, y2, z2)` → 상자와 겹치는 블록 충돌 모양의 가장 높은 윗면 y 또는 null —
   실제 충돌 모양(반 블록 · 문 · 다락문 · 울타리) · 안 읽힌 청크는 막힘 · 4096 블록까지
