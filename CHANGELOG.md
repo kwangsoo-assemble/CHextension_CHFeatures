@@ -3,6 +3,15 @@
 버전은 `pom.xml` + `Extension.java`(SimpleVersion) 동기. 규칙은 CLAUDE.md의 "업데이트 규칙" 참고.
 (0.4.2 이전 이력은 소급 정리한 것 — 이후 버전부터는 업데이트 시점에 기록할 것)
 
+## 0.14.0
+
+- **추가** `chf_set_pathfinding_malus(entity, pathType, malus)` → void — 몹 하나의 길찾기 가중치(바닐라 `Mob.setPathfindingMalus`) · `PathType` 이름 글자(대소문자 무시) · −1 = 못 지나감 · 0 = 보통 땅 · 클수록 피한다
+  - 왜: 하네스 별의별난연구소_3화 문어 몬스터(드라운드)가 철조망(달콤한 열매 덤불)을 피해 돌아온다 — 🙋 «달콤한 열매를 피해서 돌아오는 루트파인딩 규칙을 1.21.8에서 바꿀수 있어?» (하네스 `design/문어_덤불_길찾기/brief.md`)
+  - 실측(서버 jar javap · 하네스 BM247): `WalkNodeEvaluator.getPathTypeFromState` — 선인장 · 달콤한 열매 덤불 · 석재 절단기 → `DAMAGE_OTHER`(기본 −1) · 그 옆 칸 → `DANGER_OTHER`(기본 8) · Paper · Purpur API(`Pathfinder` · `Mob`)에는 가중치 함수가 없다
+  - 리플렉션(`NmsPackets.handle` → `setPathfindingMalus(PathType, float)`) · `PathType` 클래스와 메서드는 처음 부를 때 찾아 둔다(json-api 안전 — 핵심 제약 1)
+  - ⚠ 값은 몹마다이고 **저장되지 않는다** — 청크 다시 로드 · 서버 재시작 뒤 다시 건다(엔티티 NBT 에 없음)
+  - 몹이 아니면 BadEntityException · 모르는 이름이면 FormatException
+
 ## 0.13.0
 
 - **추가** 이벤트 `chf_block_destroy`(block · blockdata · newdata · location · world · drops) — Paper `BlockDestroyEvent` 래핑 · **취소 가능** · 프리필터 block(macro) · world(string match)

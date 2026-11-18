@@ -43,7 +43,10 @@ GitHub `kwangsoo-assemble/CHextension_CHFeatures`(공개 · MIT · 2026-10-12) �
 4. 이벤트: Bukkit Listener는 ChfListener에 격리, @api AbstractEvent(ChfEvents)는 Bukkit 참조 0,
    Extension.onStartup에서 try/catch(Throwable) 등록. json-api엔 확장 이벤트 원래 미포함(정상)
 
-## 함수 인벤토리 (0.13.0 기준, 상세 이력은 CHANGELOG.md)
+## 함수 인벤토리 (0.14.0 기준, 상세 이력은 CHANGELOG.md)
+
+- 길찾기(0.14.0): `chf_set_pathfinding_malus(entity, pathType, malus)` — 몹 하나의 `PathType` 가중치(NMS 리플렉션 · PathFunctions) ·
+  −1 못 지나감 · 0 보통 땅 · 달콤한 열매 덤불 · 선인장 = `DAMAGE_OTHER` · 그 옆 = `DANGER_OTHER` · **저장 안 됨**(로드될 때마다 다시)
 
 - 블록 부서짐(0.13.0): 이벤트 `chf_block_destroy`(block/blockdata/newdata/location/world/drops · **cancel 가능** · 프리필터 block · world) —
   Paper BlockDestroyEvent · 받침 잃은 식물 · 압력판 · 피스톤 · /setblock destroy · 플레이어 부수기는 안 옴 · 물리 이벤트 대신(서버 전체 비용 없음)
