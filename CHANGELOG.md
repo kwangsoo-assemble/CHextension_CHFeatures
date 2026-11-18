@@ -3,6 +3,17 @@
 버전은 `pom.xml` + `Extension.java`(SimpleVersion) 동기. 규칙은 CLAUDE.md의 "업데이트 규칙" 참고.
 (0.4.2 이전 이력은 소급 정리한 것 — 이후 버전부터는 업데이트 시점에 기록할 것)
 
+## 0.15.0
+
+- **추가** `chf_set_projectile_hitbox(entity, widthScale, heightScale)` · `chf_set_projectile_hitbox(entity, null)` → void — 몹의 **투사체 판정만** 넓힌다(서버 히트박스 · 이동 충돌 · 길찾기는 그대로)
+  - 넓힌 상자 = 히트박스 가운데를 두고 너비 × widthScale · 발밑부터 높이 × heightScale · 배율 1 ~ 16(1 · 1 이나 null 이면 풂)
+  - 매 틱(스케줄러 — 틱 앞) 등록한 몹마다 넓힌 상자 둘레 8칸의 투사체를 찾아 «이번 틱 이동 선분»(위치 → 위치 + 속도)이 상자와 겹치고 그 앞에 블록이 없으면 Paper `Projectile#hitEntity(entity, 맞은 자리)` — 피해 · `ProjectileHitEvent` · 관통은 바닐라 처리
+  - 쏜 몹 자신 · 관통 화살이 이미 맞은 몹은 `Projectile#canHitEntity` 로 거른다 · 땅에 박힌 화살 · 멈춘 투사체 건너뜀 · 투사체 종류는 가리지 않는다(낚시찌 포함)
+  - 왜: 하네스 별의별난연구소_3화 문어 몬스터 — 모델이 드라운드 박스보다 커서 맞히기 어렵다 · 🙋 «단순히 서버측 히트박스를 단순히 키우는게 가능한가» → 조사(하네스 BM253): 바닐라 투사체 판정(`ProjectileUtil.getEntityHitResult`)은 대상 서버 히트박스만 보고, 서버 히트박스를 키우면 블록 충돌 · 길찾기 몸 크기도 커진다(너비 0.6 × 2 = 1.2 블록이면 1칸 길 · 문을 못 지남) · 상호작용 엔티티는 `canBeHitByProjectile` = false → 🙋 «투사체만 넓게»
+  - 비용: 바닐라가 투사체마다 하는 선분 검사를 등록한 몹 수만큼 더 한다 · 등록이 없으면 작업이 멈춘다
+  - 등록은 메모리에만(UUID) — 서버 재시작 · 확장 리로드 뒤 다시 건다 · 청크가 내려가도 등록은 두고 다시 로드되면 이어진다 · 죽으면 지운다
+  - Bukkit 참조는 `ProjectileHitboxBridge`(무어노테이션)에만 · 종료 때 작업을 끈다
+
 ## 0.14.0
 
 - **추가** `chf_set_pathfinding_malus(entity, pathType, malus)` → void — 몹 하나의 길찾기 가중치(바닐라 `Mob.setPathfindingMalus`) · `PathType` 이름 글자(대소문자 무시) · −1 = 못 지나감 · 0 = 보통 땅 · 클수록 피한다

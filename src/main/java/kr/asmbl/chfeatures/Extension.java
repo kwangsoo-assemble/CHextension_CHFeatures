@@ -9,7 +9,7 @@ import com.laytonsmith.core.extensions.MSExtension;
 @MSExtension("CHFeatures")
 public class Extension extends AbstractExtension {
 
-	private static final Version version = new SimpleVersion(0, 14, 0);
+	private static final Version version = new SimpleVersion(0, 15, 0);
 
 	@Override
 	public Version getVersion() {
@@ -52,6 +52,11 @@ public class Extension extends AbstractExtension {
 			DialogBridge.unregister();
 		} catch (Throwable ex) {
 			// 등록된 적 없으면 무시
+		}
+		try {
+			ProjectileHitboxBridge.shutdown(); // 매 틱 작업 · 등록 표
+		} catch (Throwable ex) {
+			// Bukkit 이 없는 환경
 		}
 		Static.getLogger().info("CHFeatures " + getVersion() + " unloaded.");
 	}
