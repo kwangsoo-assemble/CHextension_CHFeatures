@@ -43,9 +43,9 @@ GitHub `kwangsoo-assemble/CHextension_CHFeatures`(공개 · MIT · 2026-10-12) �
 4. 이벤트: Bukkit Listener는 ChfListener에 격리, @api AbstractEvent(ChfEvents)는 Bukkit 참조 0,
    Extension.onStartup에서 try/catch(Throwable) 등록. json-api엔 확장 이벤트 원래 미포함(정상)
 
-## 함수 인벤토리 (0.15.0 기준, 상세 이력은 CHANGELOG.md)
+## 함수 인벤토리 (0.15.1 기준, 상세 이력은 CHANGELOG.md)
 
-- 투사체 판정(0.15.0): `chf_set_projectile_hitbox(entity, w, h)` / `(entity, null)` — 서버 히트박스는 그대로 · 매 틱 등록 몹 근처 투사체 선분 ↔ 넓힌 상자 ·
+- 투사체 판정(0.15.0 · 0.15.1): `chf_set_projectile_hitbox(entity, w, h)` / `(entity, null)` — 서버 히트박스는 그대로 · 매 틱 등록 몹이 있는 월드의 투사체 선분 ↔ 넓힌 상자(빠르기 무관 · 가까운 상자부터) ·
   맞으면 Paper `Projectile#hitEntity`(ProjectileHitboxBridge) · 낚시찌 포함 · 메모리에만(재시작 뒤 다시)
 
 - 길찾기(0.14.0): `chf_set_pathfinding_malus(entity, pathType, malus)` — 몹 하나의 `PathType` 가중치(NMS 리플렉션 · PathFunctions) ·

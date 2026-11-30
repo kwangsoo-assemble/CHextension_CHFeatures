@@ -75,8 +75,8 @@ public class ProjectileFunctions {
 			return "void {entityUUID, widthScale, heightScale | entityUUID, null} Makes projectiles hit this entity"
 					+ " inside a bigger box: the bounding box widened around its center by widthScale and raised from"
 					+ " the feet by heightScale. The real bounding box (block collision, pathfinding) is not changed."
-					+ " Every tick, projectiles near the entity whose movement this tick crosses the bigger box (and no"
-					+ " block in between) are made to hit it through Paper Projectile#hitEntity, so damage, events and"
+					+ " Every tick, projectiles in its world whose movement this tick crosses the bigger box (and no"
+					+ " block in between; nearest box first, at any speed) are made to hit it through Paper Projectile#hitEntity, so damage, events and"
 					+ " piercing work as vanilla. Scales 1..16; 1 and 1, or null, clears it. All projectile types count"
 					+ " (fishing hooks too). Kept in memory only: set it again after a server restart or extension reload."
 					+ " An unloaded entity keeps its setting and works again when its chunk loads.";

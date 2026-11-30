@@ -4,6 +4,7 @@ import com.laytonsmith.commandhelper.CommandHelperPlugin;
 
 import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
+import org.bukkit.World;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Projectile;
@@ -12,27 +13,34 @@ import org.bukkit.util.BoundingBox;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 /**
  * 몹의 투사체 판정만 넓힌다 — 서버 히트박스(이동 충돌 · 길찾기)는 그대로.
  *
- * 등록한 몹마다 매 틱 근처 투사체의 «이번 틱 이동 선분»(위치 → 위치 + 속도)을 넓힌 상자와 맞대 보고,
- * 겹치고 그 앞에 블록이 없으면 Paper {@code Projectile.hitEntity} 로 맞힌다(피해 · 이벤트 · 관통은 바닐라 처리).
+ * 매 틱 등록한 몹이 있는 월드의 투사체마다 «이번 틱 이동 선분»(위치 → 위치 + 속도)을 넓힌 상자들과 맞대 보고,
+ * 가까운 상자부터 그 앞에 블록이 없으면 Paper {@code Projectile.hitEntity} 로 맞힌다(피해 · 이벤트 · 관통은 바닐라 처리).
  * 바닐라 판정({@code ProjectileUtil.getEntityHitResult})도 대상의 서버 히트박스와 같은 선분을 맞댄다 — 같은 계산을 등록한 몹 수만큼 더 한다.
  * 스케줄러 작업은 틱 앞에 돈다 — 그 틱의 투사체 이동 전이라 같은 선분을 본다.
+ * 투사체는 몹 둘레가 아니라 월드 전체에서 찾는다 — 둘레만 보면 한 틱에 그 거리보다 멀리 나는 투사체가 상자를 건너뛴다(0.15.0 은 8칸 · 약 9.3블록/틱부터 놓쳤다).
  * 무어노테이션 클래스 — json-api 가 로드하지 않는다(Bukkit 참조는 여기에만).
  */
 final class ProjectileHitboxBridge {
 
-	// 넓힌 상자 둘레에서 투사체를 찾는 거리(블록) — 한 틱에 이보다 빨리 나는 투사체는 바닐라 판정만 받는다
-	private static final double REACH = 8.0;
-
 	private static final Map<UUID, double[]> SCALES = new HashMap<>();
 	private static BukkitTask task;
+
+	private record Target(Entity mob, BoundingBox box) {
+	}
+
+	private record Hit(Entity mob, Vector at, double dist) {
+	}
 
 	private ProjectileHitboxBridge() {
 	}
@@ -76,6 +84,7 @@ final class ProjectileHitboxBridge {
 			task = null;
 			return;
 		}
+		Map<World, List<Target>> byWorld = new HashMap<>();
 		Iterator<Map.Entry<UUID, double[]>> it = SCALES.entrySet().iterator();
 		while(it.hasNext()) {
 			Map.Entry<UUID, double[]> e = it.next();
@@ -87,31 +96,62 @@ final class ProjectileHitboxBridge {
 				it.remove();
 				continue;
 			}
+			if(!mob.isValid()) {
+				continue;
+			}
 			BoundingBox big = scaled(mob.getBoundingBox(), e.getValue()[0], e.getValue()[1]);
-			for(Entity other : mob.getWorld().getNearbyEntities(big.clone().expand(REACH), x -> x instanceof Projectile)) {
-				Projectile p = (Projectile) other;
-				if(!p.isValid() || !mob.isValid()) {
-					continue;
-				}
-				if(p instanceof AbstractArrow arrow && arrow.isInBlock()) {
-					continue;
-				}
-				Vector v = p.getVelocity();
-				double len = v.length();
-				if(len < 1.0E-4) {
-					continue;
-				}
-				Vector start = p.getLocation().toVector();
-				Vector dir = v.clone().multiply(1.0 / len);
-				RayTraceResult hit = big.rayTrace(start, dir, len);
-				if(hit == null || !p.canHitEntity(mob)) {
-					continue;
-				}
-				double dist = hit.getHitPosition().distance(start);
-				if(dist > 1.0E-4 && mob.getWorld().rayTraceBlocks(p.getLocation(), dir, dist, FluidCollisionMode.NEVER, true) != null) {
-					continue; // 벽 너머
-				}
-				p.hitEntity(mob, hit.getHitPosition());
+			byWorld.computeIfAbsent(mob.getWorld(), w -> new ArrayList<>()).add(new Target(mob, big));
+		}
+		for(Map.Entry<World, List<Target>> w : byWorld.entrySet()) {
+			for(Projectile p : w.getKey().getEntitiesByClass(Projectile.class)) {
+				check(w.getKey(), p, w.getValue());
+			}
+		}
+	}
+
+	private static void check(World world, Projectile p, List<Target> targets) {
+		if(!p.isValid()) {
+			return;
+		}
+		if(p instanceof AbstractArrow arrow && arrow.isInBlock()) {
+			return;
+		}
+		Vector v = p.getVelocity();
+		double len = v.length();
+		if(len < 1.0E-4) {
+			return;
+		}
+		Vector start = p.getLocation().toVector();
+		Vector dir = v.clone().multiply(1.0 / len);
+		List<Hit> hits = null;
+		for(Target t : targets) {
+			RayTraceResult r = t.box().rayTrace(start, dir, len);
+			if(r == null) {
+				continue;
+			}
+			if(hits == null) {
+				hits = new ArrayList<>(2);
+			}
+			hits.add(new Hit(t.mob(), r.getHitPosition(), r.getHitPosition().distance(start)));
+		}
+		if(hits == null) {
+			return;
+		}
+		// 선분이 길면 상자 여럿을 지날 수 있다 — 바닐라처럼 가까운 것부터
+		hits.sort(Comparator.comparingDouble(Hit::dist));
+		for(Hit h : hits) {
+			if(!p.isValid()) {
+				return;
+			}
+			if(!h.mob().isValid() || !p.canHitEntity(h.mob())) {
+				continue; // 쏜 몹 자신 · 관통 화살이 이미 맞은 몹
+			}
+			if(h.dist() > 1.0E-4 && world.rayTraceBlocks(p.getLocation(), dir, h.dist(), FluidCollisionMode.NEVER, true) != null) {
+				return; // 벽 너머 — 더 먼 상자도 그 벽 뒤다
+			}
+			p.hitEntity(h.mob(), h.at());
+			if(!(p instanceof AbstractArrow arrow) || arrow.getPierceLevel() <= 0) {
+				return; // 관통이 아니면 첫 상자에서 멈춘다(튕긴 화살이 뒤 몹까지 맞지 않게)
 			}
 		}
 	}
