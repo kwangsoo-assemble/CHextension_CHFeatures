@@ -9,7 +9,7 @@ import com.laytonsmith.core.extensions.MSExtension;
 @MSExtension("CHFeatures")
 public class Extension extends AbstractExtension {
 
-	private static final Version version = new SimpleVersion(0, 15, 1);
+	private static final Version version = new SimpleVersion(0, 16, 0);
 
 	@Override
 	public Version getVersion() {
@@ -33,6 +33,11 @@ public class Extension extends AbstractExtension {
 		} catch (Throwable ex) {
 			// Bukkit 이 없는 환경 · 다이얼로그 API 가 없는 서버
 		}
+		try {
+			HarnessBridge.register(); // HarnessLink 가 켜져 있을 때만 (hl_request)
+		} catch (Throwable ex) {
+			// 플러그인이 없거나 Bukkit 이 없는 환경
+		}
 		Static.getLogger().info("CHFeatures " + getVersion() + " loaded.");
 	}
 
@@ -50,6 +55,11 @@ public class Extension extends AbstractExtension {
 		}
 		try {
 			DialogBridge.unregister();
+		} catch (Throwable ex) {
+			// 등록된 적 없으면 무시
+		}
+		try {
+			HarnessBridge.unregister();
 		} catch (Throwable ex) {
 			// 등록된 적 없으면 무시
 		}

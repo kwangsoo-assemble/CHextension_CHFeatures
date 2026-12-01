@@ -3,6 +3,20 @@
 버전은 `pom.xml` + `Extension.java`(SimpleVersion) 동기. 규칙은 CLAUDE.md의 "업데이트 규칙" 참고.
 (0.4.2 이전 이력은 소급 정리한 것 — 이후 버전부터는 업데이트 시점에 기록할 것)
 
+## 0.16.0
+
+- **추가** HarnessLink 다리 — 함수 셋 · 이벤트 하나 (`HarnessBridge` 격리 · provided `kr.asmbl:harnesslink` 0.1.0 · 기존 함수 · 이벤트는 그대로)
+  - `hl_linked()` → boolean — HarnessLink 플러그인이 있고 브리지(127.0.0.1 HTTP)가 열려 있나
+  - `hl_tape(kind, data)` → void — 서버 테이프에 `ch` 줄(`{kind, data}`)을 남긴다 · kind 는 글 · data 는 아무 CH 값(null · boolean · int · double · string · array 는 JSON 그대로 · 그 밖은 글로 · 바이트 배열처럼 글로도 못 펴는 값은 `<CByteArray>` 꼴 자리표 · 예외를 던지지 않는다)
+  - `hl_reply(id, data)` → boolean — `hl_request` 에 답한다 · 그 요청이 아직 기다리는 중이었으면 true(시한 지남 · 이미 답함 · HarnessLink 없음이면 false) · 이벤트 처리기 밖(`set_timeout` 등)에서 나중에 불러도 된다
+  - 이벤트 `hl_request` — 데이터 `id` · `kind` · `args`(연관 배열) · 프리필터 `kind`(string match) — HarnessLink 의 `HarnessRequestEvent`(하네스 RPC `ch.request`)를 받아 쏜다 · 아무도 `hl_reply` 하지 않으면 하네스 쪽이 시한 뒤 `no_reply`
+  - **HarnessLink 는 개발 서버에만 있다** — 없으면 `hl_linked` · `hl_reply` 는 false · `hl_tape` 는 아무것도 안 하고 돌아온다(예외 없음 — 콘텐츠 스크립트가 촬영 서버에서도 그대로 돈다) · `hl_request` 는 안 난다
+  - `hl_tape` 는 메모리에 넣고 바로 돌아온다 — 이쪽은 값을 JSON 글로 바꿔 넘기기만 하고, HarnessLink 가 링에 넣는다(파일은 그쪽 전용 스레드) · `store_value` · 파일 · 네트워크 없음 → 주기 · 이벤트 안에서 불러도 된다 · 어느 스레드에서든(`runAsync` null)
+  - 값 변환은 `HlJson`(플러그인 타입 없음) — `FcBridge.toJson` 을 안 쓰는 까닭: 그쪽은 못 보내는 타입에 예외를 던지고(테이프는 무엇이든 받아야 한다) FiguraController 타입과 한 클래스라 그 플러그인이 없으면 로드를 장담할 수 없다 · JSON → CH 는 정수 int · 소수 double(FcBridge 와 같은 규칙)
+  - 플러그인 사이는 JSON **글**로 주고받는다(`HarnessLinkApi.tape(kind, json)` · `reply(id, json)` — Bukkit `ServicesManager` 에서 부를 때마다 찾는다) · 등록은 `Extension.onStartup` 에서 HarnessLink 가 켜져 있을 때만(HarnessLink `plugin.yml` 이 `loadbefore: [CommandHelper]`)
+  - 왜: 하네스 `projects/harness_renewal/design/클라_MCP_자가_체크/plan.md` D14 · ML9 — 🙋 «플러그인 쪽은 커헬까지도 연결»
+  - 빌드 전제: `cd ../HarnessLink && .\mvnw.cmd install`(JDK 21) — FiguraController 와 같은 로컬 설치
+
 ## 0.15.1
 
 - **고침** `chf_set_projectile_hitbox` — 빠른 투사체가 넓힌 상자를 건너뛰던 것

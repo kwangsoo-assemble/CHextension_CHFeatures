@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>kr.asmbl</groupId>
     <artifactId>chfeatures</artifactId>
-    <version>0.15.1</version>
+    <version>0.16.0</version>
     <name>CHFeatures</name>
     <description>Custom CommandHelper extension for Purpur 1.21.8 (Paper API)</description>
 
@@ -131,6 +131,14 @@
             <groupId>kr.asmbl</groupId>
             <artifactId>figuracontroller</artifactId>
             <version>0.2.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- HarnessLink (하네스 로컬 브리지 · 서버 쪽 — 개발 서버에만 있다) — 플러그인 저장소에서 `mvnw install` 로 로컬 설치.
+             provided → @api 클래스 시그니처에 HarnessLink 타입 사용 금지 (HarnessBridge 에만) -->
+        <dependency>
+            <groupId>kr.asmbl</groupId>
+            <artifactId>harnesslink</artifactId>
+            <version>0.1.0</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

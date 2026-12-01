@@ -13,6 +13,7 @@ GitHub `kwangsoo-assemble/CHextension_CHFeatures`(공개 · MIT · 2026-10-12) �
 - CommandHelper full jar는 공개 레포에 없음 → letsbuild.net Jenkins에서 받아 `libs/`에 두고
   `install:install-file` (com.sk89q:commandhelper:3.3.5-SNAPSHOT:full). FiguraFSB jar도 동일 방식
   (org.figuramc.figura:figura-fsb-spigot, provided)
+- FiguraController · HarnessLink 는 그 플러그인 저장소에서 `mvnw install`(JDK 21)로 로컬 설치 (kr.asmbl:figuracontroller · kr.asmbl:harnesslink, provided)
 
 ## 📋 업데이트 규칙 (기능 추가/변경/제거 시 필수)
 
@@ -43,7 +44,11 @@ GitHub `kwangsoo-assemble/CHextension_CHFeatures`(공개 · MIT · 2026-10-12) �
 4. 이벤트: Bukkit Listener는 ChfListener에 격리, @api AbstractEvent(ChfEvents)는 Bukkit 참조 0,
    Extension.onStartup에서 try/catch(Throwable) 등록. json-api엔 확장 이벤트 원래 미포함(정상)
 
-## 함수 인벤토리 (0.15.1 기준, 상세 이력은 CHANGELOG.md)
+## 함수 인벤토리 (0.16.0 기준, 상세 이력은 CHANGELOG.md)
+
+- HarnessLink(0.16.0 · HarnessBridge 격리 · provided `kr.asmbl:harnesslink` 0.1.0 — 개발 서버에만 있는 플러그인): `hl_linked()` ·
+  `hl_tape(kind, data)`(서버 테이프 `ch` 줄 · 메모리에 넣고 바로 돌아온다 · 없으면 아무것도 안 함) · `hl_reply(id, data)` ·
+  이벤트 `hl_request`(id/kind/args · 프리필터 kind) · 값 변환 `HlJson`(던지지 않는다) · 하네스 `클라_MCP_자가_체크` D14
 
 - 투사체 판정(0.15.0 · 0.15.1): `chf_set_projectile_hitbox(entity, w, h)` / `(entity, null)` — 서버 히트박스는 그대로 · 매 틱 등록 몹이 있는 월드의 투사체 선분 ↔ 넓힌 상자(빠르기 무관 · 가까운 상자부터) ·
   맞으면 Paper `Projectile#hitEntity`(ProjectileHitboxBridge) · 낚시찌 포함 · 메모리에만(재시작 뒤 다시)

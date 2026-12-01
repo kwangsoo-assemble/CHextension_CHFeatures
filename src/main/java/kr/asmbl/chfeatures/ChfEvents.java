@@ -558,4 +558,71 @@ public class ChfEvents {
 			return false;
 		}
 	}
+
+	/**
+	 * 하네스(HarnessLink 의 ch.request)가 서버에 물었다 — HarnessBridge 가 HarnessRequestEvent 를 받아 넘긴다.
+	 * 답은 hl_reply(id, data) 로 · 아무도 답하지 않으면 하네스 쪽이 시한 뒤 no_reply 를 받는다.
+	 */
+	@api
+	public static class hl_request extends AbstractEvent {
+
+		@Override
+		public String getName() {
+			return "hl_request";
+		}
+
+		@Override
+		public String docs() {
+			return "{kind: <string match> The request kind.} "
+					+ "Fires when the development harness asks the server something through the HarnessLink plugin"
+					+ " (its ch.request call). Answer with hl_reply(id, data); the harness gets a no_reply error if"
+					+ " nothing answers before its timeout. Bind with a kind prefilter so that each request is answered"
+					+ " by one handler. Never fires on servers without HarnessLink. "
+					+ "{id: The request id to pass to hl_reply()."
+					+ " | kind: The request kind."
+					+ " | args: Associative array of the request's arguments (empty when none were given).} "
+					+ "{} "
+					+ "{}";
+		}
+
+		@Override
+		public Driver driver() {
+			return Driver.EXTENSION;
+		}
+
+		@Override
+		public BindableEvent convert(CArray manualObject, Target t) {
+			return null;
+		}
+
+		@Override
+		public Version since() {
+			return MSVersion.V3_3_5;
+		}
+
+		@Override
+		public boolean matches(Map<String, Mixed> prefilter, BindableEvent e) throws PrefilterNonMatchException {
+			if(!(e instanceof HlRequest event)) {
+				return false;
+			}
+			Prefilters.match(prefilter, "kind", event.kind, PrefilterType.STRING_MATCH);
+			return true;
+		}
+
+		@Override
+		public Map<String, Mixed> evaluate(BindableEvent e) throws EventException {
+			HlRequest event = (HlRequest) e;
+			Map<String, Mixed> map = new HashMap<>();
+			Target t = Target.UNKNOWN;
+			map.put("id", new CString(event.id, t));
+			map.put("kind", new CString(event.kind, t));
+			map.put("args", HlJson.parse(event.argsJson, t));
+			return map;
+		}
+
+		@Override
+		public boolean modifyEvent(String key, Mixed value, BindableEvent e) {
+			return false;
+		}
+	}
 }
