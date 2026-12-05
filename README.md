@@ -4,7 +4,7 @@
 
 > A **custom CommandHelper (MethodScript) extension** for Purpur 1.21.8 (Paper-based) servers.
 > It exposes Paper API · NMS · other plugins (ModelEngine · [FiguraFSB](https://github.com/kwangsoo-assemble/MCplugin_FiguraFSB_quadaFork) ·
-> [FiguraController](https://github.com/kwangsoo-assemble/MCplugin_FiguraController)) as MethodScript functions and events.
+> [FiguraController](https://github.com/kwangsoo-assemble/MCplugin_FiguraController) · Simple Voice Chat) as MethodScript functions and events.
 > Package `kr.asmbl.chfeatures`.
 
 > This extension was written with an AI coding assistant (Claude Code) and checked by the maintainer on a real server.
@@ -41,8 +41,14 @@ The FiguraController integration (0.9.0+) is installed locally from the plugin r
 cd ../FiguraController && .\mvnw.cmd install
 ```
 
+The Simple Voice Chat integration (0.17.0+) compiles against the plugin jar installed on the server (`voicechat-bukkit-<version>.jar`) — copy it into `libs/` and install it locally (it is not committed to this repository):
+
+```
+.\mvnw.cmd install:install-file "-Dfile=libs/voicechat-bukkit-2.6.21.jar" "-DgroupId=de.maxhenkel.voicechat" "-DartifactId=voicechat-bukkit" "-Dversion=2.6.21" "-Dpackaging=jar"
+```
+
 ModelEngine resolves automatically from its public repository (mvn.lumine.io).
-Keep the FSB/MEG versions in line with the versions installed on the server, and bump them in pom.xml when they change.
+Keep the FSB/MEG/Simple Voice Chat versions in line with the versions installed on the server, and bump them in pom.xml when they change.
 
 ## Building
 
@@ -77,7 +83,7 @@ Output: `target/chfeatures-<version>.jar`
 
 > Purpur 1.21.8(Paper 기반) 서버용 **커스텀 CommandHelper(MethodScript) 확장**이다.
 > Paper API · NMS · 다른 플러그인(ModelEngine · [FiguraFSB](https://github.com/kwangsoo-assemble/MCplugin_FiguraFSB_quadaFork) ·
-> [FiguraController](https://github.com/kwangsoo-assemble/MCplugin_FiguraController))의 기능을 MethodScript 함수 · 이벤트로 연다.
+> [FiguraController](https://github.com/kwangsoo-assemble/MCplugin_FiguraController) · Simple Voice Chat)의 기능을 MethodScript 함수 · 이벤트로 연다.
 > 패키지 `kr.asmbl.chfeatures`.
 
 > 이 확장은 AI 코딩 도구(Claude Code)로 작성했고 유지보수자가 실제 서버에서 확인했다.
@@ -114,8 +120,14 @@ FiguraController 연동(0.9.0~)은 플러그인 저장소(`../FiguraController`)
 cd ../FiguraController && .\mvnw.cmd install
 ```
 
+Simple Voice Chat 연동(0.17.0~)은 서버에 깐 플러그인 jar(`voicechat-bukkit-<판>.jar`)를 `libs/`에 복사해 로컬 설치한다(저장소에는 올리지 않는다):
+
+```
+.\mvnw.cmd install:install-file "-Dfile=libs/voicechat-bukkit-2.6.21.jar" "-DgroupId=de.maxhenkel.voicechat" "-DartifactId=voicechat-bukkit" "-Dversion=2.6.21" "-Dpackaging=jar"
+```
+
 ModelEngine은 공개 레포(mvn.lumine.io)에서 자동 해석되므로 별도 설치 불필요.
-FSB/MEG 버전은 서버 설치 버전과 일치시키고, 갱신 시 pom.xml의 버전도 같이 올린다.
+FSB/MEG/Simple Voice Chat 버전은 서버 설치 버전과 일치시키고, 갱신 시 pom.xml의 버전도 같이 올린다.
 
 ## 빌드
 

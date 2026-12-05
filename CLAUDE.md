@@ -1,6 +1,6 @@
 # CHFeatures — 커스텀 CommandHelper(MethodScript) 확장
 
-Purpur 1.21.8 서버용 CH 확장 (Java/Maven). Paper API·NMS·타 플러그인(MEG, FiguraFSB) 기능을
+Purpur 1.21.8 서버용 CH 확장 (Java/Maven). Paper API·NMS·타 플러그인(MEG, FiguraFSB, Simple Voice Chat) 기능을
 MethodScript 함수/이벤트로 노출한다. 패키지 `kr.asmbl.chfeatures`.
 GitHub `kwangsoo-assemble/CHextension_CHFeatures`(공개 · MIT · 2026-10-12) — 이 작업본을 그대로 올린다
 (하네스 `projects/mc_repositories/tools/repos.py publish chfeatures` 로만 · README 한글 원본은 하네스 `readme_ko/`).
@@ -44,7 +44,10 @@ GitHub `kwangsoo-assemble/CHextension_CHFeatures`(공개 · MIT · 2026-10-12) �
 4. 이벤트: Bukkit Listener는 ChfListener에 격리, @api AbstractEvent(ChfEvents)는 Bukkit 참조 0,
    Extension.onStartup에서 try/catch(Throwable) 등록. json-api엔 확장 이벤트 원래 미포함(정상)
 
-## 함수 인벤토리 (0.16.0 기준, 상세 이력은 CHANGELOG.md)
+## 함수 인벤토리 (0.17.0 기준, 상세 이력은 CHANGELOG.md)
+
+- Simple Voice Chat(0.17.0 · VoiceBridge 격리 · provided `de.maxhenkel.voicechat:voicechat-bukkit` 2.6.21 — 서버 jar 로컬 설치): `chf_voice_group(name, [options])`(찾거나 만든다 · 기본 open · persistent) ·
+  `chf_voice_set_group(player, name|null)`(넣기 · 빼기 · 모드 없는 사람 false) · `chf_voice_group_of(player)` · 서버 API 는 `VoicechatServerApiImpl.instance()` 리플렉션(플러그인 등록은 늦게 뜨는 확장에 안 온다)
 
 - HarnessLink(0.16.0 · HarnessBridge 격리 · provided `kr.asmbl:harnesslink` 0.1.0 — 개발 서버에만 있는 플러그인): `hl_linked()` ·
   `hl_tape(kind, data)`(서버 테이프 `ch` 줄 · 메모리에 넣고 바로 돌아온다 · 없으면 아무것도 안 함) · `hl_reply(id, data)` ·

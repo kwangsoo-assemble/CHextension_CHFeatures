@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>kr.asmbl</groupId>
     <artifactId>chfeatures</artifactId>
-    <version>0.16.0</version>
+    <version>0.17.0</version>
     <name>CHFeatures</name>
     <description>Custom CommandHelper extension for Purpur 1.21.8 (Paper API)</description>
 
@@ -139,6 +139,14 @@
             <groupId>kr.asmbl</groupId>
             <artifactId>harnesslink</artifactId>
             <version>0.1.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Simple Voice Chat (서버 플러그인 jar 를 libs/ 에 두고 install-file 로 로컬 설치 — README 참고 · 서버 판과 맞춘다).
+             provided → @api 클래스 시그니처 · 몸에 SVC 타입 사용 금지 (VoiceBridge 에만) -->
+        <dependency>
+            <groupId>de.maxhenkel.voicechat</groupId>
+            <artifactId>voicechat-bukkit</artifactId>
+            <version>2.6.21</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>

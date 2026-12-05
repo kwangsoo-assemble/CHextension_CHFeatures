@@ -3,6 +3,17 @@
 버전은 `pom.xml` + `Extension.java`(SimpleVersion) 동기. 규칙은 CLAUDE.md의 "업데이트 규칙" 참고.
 (0.4.2 이전 이력은 소급 정리한 것 — 이후 버전부터는 업데이트 시점에 기록할 것)
 
+## 0.17.0
+
+- **추가** Simple Voice Chat 통화 그룹 함수 셋 (`VoiceBridge` 격리 · provided `de.maxhenkel.voicechat:voicechat-bukkit` 2.6.21 — 서버 플러그인 jar 를 로컬 설치 · 기존 함수 · 이벤트는 그대로)
+  - `chf_voice_group(name, [options])` → string | null — 이름이 같은 그룹 id · 없으면 만든다 · 옵션 `type`(`open` 기본 · `normal` · `isolated`) · `persistent`(기본 true — 비어도 남는다) · `password` · 이미 있으면 그대로 쓰고 유형 · 유지 · 암호가 다르면 콘솔 경고 · SVC 가 없거나 음성 서버가 안 떴으면 null
+  - `chf_voice_set_group(player, name | null)` → boolean — 그룹에 넣는다(암호 없이) · null 이면 뺀다 · 모드가 없는 사람(`isInstalled` false) · 없는 그룹 · SVC 없음이면 false
+  - `chf_voice_group_of(player)` → string | null — 지금 그룹 이름
+  - 서버 API 는 `VoicechatServerApiImpl.instance()`(리플렉션)로 부를 때마다 얻는다 — `BukkitVoicechatService.registerPlugin` 은 SVC 가 켜질 때 한 번만 `initialize` 를 돌려(PluginManager.init) 그 뒤에 뜨는 확장 · `/reloadaliases` 뒤에는 API 가 안 온다
+  - `groupBuilder().build()` 는 바로 서버 그룹 목록에 넣는다 · `setGroup(null)` = 빼기(`leaveGroup`) · 이름은 SVC `GROUP_REGEX` 를 따라야 한다(어기면 null + 콘솔 경고)
+  - 명령(`/voicechat join · leave · invite · test`)으로는 그룹을 만들 수 없고 남을 뺄 수 없어 API 로 했다(서버 jar 2.6.21 javap)
+  - 왜: 하네스 `projects/mc_repositories/design/보이스챗_그룹_일괄/brief.md` — 🙋 «열림유형의 room이라는 통화 그룹 없다면 만들게 … 다시한번 누르면 본인 제외 모두 강퇴시키며 그룹은 유지되게»
+
 ## 0.16.0
 
 - **추가** HarnessLink 다리 — 함수 셋 · 이벤트 하나 (`HarnessBridge` 격리 · provided `kr.asmbl:harnesslink` 0.1.0 · 기존 함수 · 이벤트는 그대로)
