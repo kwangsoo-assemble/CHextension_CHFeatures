@@ -16,6 +16,7 @@
 - Maven Wrapper included (`mvnw.cmd`) — no separate Maven install needed
 - CommandHelper 3.3.5-SNAPSHOT (letsbuild.net Jenkins build)
 - Paper API 1.21.8-R0.1-SNAPSHOT
+- Minecraft 26.4: a separate branch, [`26.4`](https://github.com/kwangsoo-assemble/CHextension_CHFeatures/tree/26.4) (see "26.4 branch" below)
 
 ## One-time setup: install the CommandHelper jar into the local repository
 
@@ -49,6 +50,16 @@ The Simple Voice Chat integration (0.17.0+) compiles against the plugin jar inst
 
 ModelEngine resolves automatically from its public repository (mvn.lumine.io).
 Keep the FSB/MEG/Simple Voice Chat versions in line with the versions installed on the server, and bump them in pom.xml when they change.
+
+## 26.4 branch
+
+There is a separate branch, [`26.4`](https://github.com/kwangsoo-assemble/CHextension_CHFeatures/tree/26.4), for Paper **26.4**.
+`main` (1.21.8) is unchanged, and this README is kept identical on both branches.
+
+- Functions and events are the same as on `main`. It is built against [CommandHelper quadaFork](https://github.com/kwangsoo-assemble/MCplugin_CommandHelper_quadaFork) `3.3.5.1` (Java 25 · `paper-api 26.4.build.58-alpha`).
+- Dialog text uses the fork's text rules: MiniMessage tags, and `§` codes still work.
+- Version `0.17.1+26.4` · release `v0.17.1+26.4` — not marked as "Latest".
+- Building: install the fork's full jar as `com.sk89q:commandhelper:3.3.5.1:full`, then `./mvnw package` with a Java 25 JDK.
 
 ## Building
 
@@ -95,6 +106,7 @@ Output: `target/chfeatures-<version>.jar`
 - Maven Wrapper 내장 (`mvnw.cmd`) — Maven 별도 설치 불필요
 - CommandHelper 3.3.5-SNAPSHOT (letsbuild.net Jenkins 빌드)
 - Paper API 1.21.8-R0.1-SNAPSHOT
+- Minecraft 26.4: 가지 [`26.4`](https://github.com/kwangsoo-assemble/CHextension_CHFeatures/tree/26.4) 가 따로 있다 (아래 «26.4 가지»)
 
 ## 최초 1회: CommandHelper jar 로컬 레포 설치
 
@@ -128,6 +140,16 @@ Simple Voice Chat 연동(0.17.0~)은 서버에 깐 플러그인 jar(`voicechat-b
 
 ModelEngine은 공개 레포(mvn.lumine.io)에서 자동 해석되므로 별도 설치 불필요.
 FSB/MEG/Simple Voice Chat 버전은 서버 설치 버전과 일치시키고, 갱신 시 pom.xml의 버전도 같이 올린다.
+
+## 26.4 가지
+
+Paper **26.4** 용 가지 [`26.4`](https://github.com/kwangsoo-assemble/CHextension_CHFeatures/tree/26.4) 가 따로 있다.
+`main`(1.21.8)은 그대로이고, 이 README 는 두 가지에서 같다.
+
+- 함수 · 이벤트는 `main` 과 같다. [CommandHelper quadaFork](https://github.com/kwangsoo-assemble/MCplugin_CommandHelper_quadaFork) `3.3.5.1` 에 맞춰 빌드한다(Java 25 · `paper-api 26.4.build.58-alpha`).
+- 대화창 글은 포크의 텍스트 규칙을 따른다 — MiniMessage 태그 · `§` 색코드도 된다.
+- 판 `0.17.1+26.4` · 릴리스 `v0.17.1+26.4` — «Latest» 로 표시하지 않는다.
+- 빌드: 포크 full jar 를 `com.sk89q:commandhelper:3.3.5.1:full` 로 로컬 설치한 뒤 Java 25 JDK 로 `./mvnw package`.
 
 ## 빌드
 
