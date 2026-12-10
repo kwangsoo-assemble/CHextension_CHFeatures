@@ -1,5 +1,6 @@
 package kr.asmbl.chfeatures;
 
+import com.laytonsmith.abstraction.bukkit.BukkitText;
 import com.laytonsmith.commandhelper.CommandHelperPlugin;
 import com.laytonsmith.core.events.Driver;
 import com.laytonsmith.core.events.EventUtils;
@@ -19,7 +20,6 @@ import io.papermc.paper.registry.data.dialog.type.DialogType;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.nbt.api.BinaryTagHolder;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
@@ -51,8 +51,6 @@ final class DialogBridge implements Listener {
 	/** payload {c:"<seq>:<번호>"} — Paper 는 사용자 지정 클릭 payload 로 compound 태그만 받는다(글자 태그면 IllegalArgumentException). */
 	private static final Pattern PAYLOAD = Pattern.compile("(\\d+):(-?\\d+)");
 	private static final int KEEP = 8;   // 늦은 클릭을 풀기 위해 플레이어마다 남기는 최근 장 수
-
-	private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
 
 	private static DialogBridge listener;
 
@@ -170,8 +168,9 @@ final class DialogBridge implements Listener {
 		};
 	}
 
+	/** CH 포크와 같은 텍스트 규칙(MiniMessage · § 색코드 둘 다) — 변환은 CH 의 BukkitText 한 곳에서만 한다. */
 	private static Component text(String s) {
-		return LEGACY.deserialize(s == null ? "" : s);
+		return BukkitText.in(s == null ? "" : s);
 	}
 
 	// ── 클릭 받기 ──

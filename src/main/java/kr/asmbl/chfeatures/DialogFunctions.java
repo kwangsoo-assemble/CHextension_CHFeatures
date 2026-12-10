@@ -40,7 +40,7 @@ public class DialogFunctions {
 			+ " columns: int (default 2), exit: {id (default 'exit'), label (default '닫기'), width} (the exit button —"
 			+ " pressing Escape sends it too), escape: boolean (default true), after: 'close' (default) | 'none' | 'wait'}."
 			+ " Every button is a custom click handled by chf_dialog_click; a button without an id is an error because"
-			+ " a vanilla button with no action closes the dialog without telling the server. Text uses § color codes.";
+			+ " a vanilla button with no action closes the dialog without telling the server. Text uses MiniMessage tags; § color codes also work.";
 
 	@api
 	public static class chf_show_dialog extends AbstractFunction {

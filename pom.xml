@@ -3,9 +3,9 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>kr.asmbl</groupId>
     <artifactId>chfeatures</artifactId>
-    <version>0.17.0</version>
+    <version>0.17.1+26.4</version>
     <name>CHFeatures</name>
-    <description>Custom CommandHelper extension for Purpur 1.21.8 (Paper API)</description>
+    <description>Custom CommandHelper extension for Paper 26.4 (CommandHelper quadaFork 3.3.5.1)</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -19,7 +19,7 @@
                 <version>3.13.0</version>
                 <configuration>
                     <showDeprecation>true</showDeprecation>
-                    <release>21</release>
+                    <release>25</release>
                     <compilerArgument>-XDignore.symbol.file</compilerArgument>
                 </configuration>
             </plugin>
@@ -101,13 +101,13 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>1.21.8-R0.1-SNAPSHOT</version>
+            <version>26.4.build.58-alpha</version>
         </dependency>
         <!-- libs/의 full jar를 install-file로 로컬 레포에 설치해서 사용 (README 참고) -->
         <dependency>
             <groupId>com.sk89q</groupId>
             <artifactId>commandhelper</artifactId>
-            <version>3.3.5-SNAPSHOT</version>
+            <version>3.3.5.1</version>
             <classifier>full</classifier>
         </dependency>
         <!-- 서버 설치 버전(R4.1.0)과 반드시 일치시킬 것 — 서버 MEG 업데이트 시 여기도 갱신 후 재빌드 -->

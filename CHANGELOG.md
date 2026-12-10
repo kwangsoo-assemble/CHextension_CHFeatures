@@ -3,6 +3,13 @@
 버전은 `pom.xml` + `Extension.java`(SimpleVersion) 동기. 규칙은 CLAUDE.md의 "업데이트 규칙" 참고.
 (0.4.2 이전 이력은 소급 정리한 것 — 이후 버전부터는 업데이트 시점에 기록할 것)
 
+## 0.17.1+26.4 (`26.4` 가지)
+
+- **바뀜** Paper 26.4 · CommandHelper 포크(`kwangsoo-assemble/MCplugin_CommandHelper_quadaFork` 3.3.5.1) 기준으로 빌드 — pom `paper-api` 26.4.build.58-alpha · `commandhelper` 3.3.5.1(포크 full jar 를 로컬 설치) · Java release 25 · 함수 · 이벤트는 0.17.0 과 같다
+- **바뀜** 대화창 글(`chf_show_dialog`)이 CH 포크의 텍스트 규칙을 따른다 — `LegacyComponentSerializer` 대신 CH 의 `BukkitText.in`(MiniMessage 태그 · § 색코드 둘 다) · 변환을 CH 한 곳에 둬서 CH 함수와 같은 글이 같은 모습으로 나온다
+- 왜: 하네스 `projects/mc_repositories/design/CH_포크_26.4/plan.md` S7 · 시험(Paper 26.4-58): 로드 · PDC · 길찾기 가중치(NMS 리플렉션) · 투사체 판정 · 회복 · 맞는 몸짓 · 충돌 윗면 · json-api 명령줄 rc 0
+- ⓘ main(1.21.8)은 0.17.0 그대로 — 이 판은 `26.4` 가지에만 있다
+
 ## 0.17.0
 
 - **추가** Simple Voice Chat 통화 그룹 함수 셋 (`VoiceBridge` 격리 · provided `de.maxhenkel.voicechat:voicechat-bukkit` 2.6.21 — 서버 플러그인 jar 를 로컬 설치 · 기존 함수 · 이벤트는 그대로)
