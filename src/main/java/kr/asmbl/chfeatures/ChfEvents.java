@@ -3,7 +3,6 @@ package kr.asmbl.chfeatures;
 import com.laytonsmith.PureUtilities.Version;
 import com.laytonsmith.annotations.api;
 import com.laytonsmith.core.MSVersion;
-import com.laytonsmith.core.ObjectGenerator;
 import com.laytonsmith.core.constructs.CArray;
 import com.laytonsmith.core.constructs.CBoolean;
 import com.laytonsmith.core.constructs.CByteArray;
@@ -168,72 +167,6 @@ public class ChfEvents {
 			map.put("target", event.getTargetUuid() == null ? CNull.NULL : new CString(event.getTargetUuid(), t));
 			map.put("target_type", event.getTargetType() == null ? CNull.NULL : new CString(event.getTargetType(), t));
 			map.put("target_name", event.getTargetName() == null ? CNull.NULL : new CString(event.getTargetName(), t));
-			return map;
-		}
-
-		@Override
-		public boolean modifyEvent(String key, Mixed value, BindableEvent e) {
-			return false;
-		}
-	}
-
-	@api
-	public static class chf_block_destroy extends AbstractEvent {
-
-		@Override
-		public String getName() {
-			return "chf_block_destroy";
-		}
-
-		@Override
-		public String docs() {
-			return "{block: <macro> The material name of the block about to be destroyed. | world: <string match> The world name.} "
-					+ "Fires when the server is about to destroy a block through Level.destroyBlock (Paper BlockDestroyEvent):"
-					+ " a plant or pressure plate losing its support after a block update, pistons, or /setblock ... destroy."
-					+ " Players breaking blocks do not fire this (use block_break). Cancelling leaves the block as it is,"
-					+ " with no sound, particles or drops. Much cheaper than a physics event: it only fires when a block"
-					+ " is really destroyed. "
-					+ "{block: The material name before destruction (e.g. SWEET_BERRY_BUSH). | blockdata: The block data string before destruction (e.g. minecraft:sweet_berry_bush[age=2]). | newdata: The block data string that would replace it (usually minecraft:air). | location: The block location. | world: The world name. | drops: Whether the block would drop items.} "
-					+ "{} "
-					+ "{}";
-		}
-
-		@Override
-		public Driver driver() {
-			return Driver.EXTENSION;
-		}
-
-		@Override
-		public BindableEvent convert(CArray manualObject, Target t) {
-			return null;
-		}
-
-		@Override
-		public Version since() {
-			return MSVersion.V3_3_5;
-		}
-
-		@Override
-		public boolean matches(Map<String, Mixed> prefilter, BindableEvent e) throws PrefilterNonMatchException {
-			if(!(e instanceof ChfListener.BlockDestroyBindable event)) {
-				return false;
-			}
-			Prefilters.match(prefilter, "block", event.getBlockName(), PrefilterType.MACRO);
-			Prefilters.match(prefilter, "world", event.getWorldName(), PrefilterType.STRING_MATCH);
-			return true;
-		}
-
-		@Override
-		public Map<String, Mixed> evaluate(BindableEvent e) throws EventException {
-			ChfListener.BlockDestroyBindable event = (ChfListener.BlockDestroyBindable) e;
-			Map<String, Mixed> map = new HashMap<>();
-			Target t = Target.UNKNOWN;
-			map.put("block", new CString(event.getBlockName(), t));
-			map.put("blockdata", new CString(event.getBlockData(), t));
-			map.put("newdata", new CString(event.getNewData(), t));
-			map.put("location", ObjectGenerator.GetGenerator().location(event.getLocation(), false));
-			map.put("world", new CString(event.getWorldName(), t));
-			map.put("drops", CBoolean.get(event.willDrop()));
 			return map;
 		}
 

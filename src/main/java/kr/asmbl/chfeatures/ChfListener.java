@@ -1,16 +1,12 @@
 package kr.asmbl.chfeatures;
 
-import com.laytonsmith.abstraction.MCLocation;
-import com.laytonsmith.abstraction.bukkit.BukkitMCLocation;
 import com.laytonsmith.commandhelper.CommandHelperPlugin;
 import com.laytonsmith.core.events.BindableEvent;
 import com.laytonsmith.core.events.Driver;
 import com.laytonsmith.core.events.EventUtils;
 
-import com.destroystokyo.paper.event.block.BlockDestroyEvent;
 import com.destroystokyo.paper.event.player.PlayerStopSpectatingEntityEvent;
 
-import org.bukkit.block.Block;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -50,7 +46,6 @@ public class ChfListener implements Listener {
 			PlayerRecipeBookSettingsChangeEvent.getHandlerList().unregister(listener);
 			PlayerQuitEvent.getHandlerList().unregister(listener);
 			PlayerStopSpectatingEntityEvent.getHandlerList().unregister(listener);
-			BlockDestroyEvent.getHandlerList().unregister(listener);
 			listener.openBooks.clear();
 		}
 	}
@@ -92,11 +87,6 @@ public class ChfListener implements Listener {
 	 * BlockPhysicsEvent 를 쓰지 않는 까닭: 리스너가 하나라도 있으면 서버 전체의 모든 블록 변경마다 이벤트 객체를 만든다
 	 * (Paper MinecraftServer hasPhysicsEvent). 이 이벤트는 블록이 실제로 부서질 때만 불려 드물다.
 	 */
-	@EventHandler(priority = EventPriority.LOWEST)
-	public void onBlockDestroy(BlockDestroyEvent event) {
-		EventUtils.TriggerListener(Driver.EXTENSION, "chf_block_destroy", new BlockDestroyBindable(event));
-	}
-
 	@EventHandler
 	public void onQuit(PlayerQuitEvent event) {
 		this.openBooks.remove(event.getPlayer().getUniqueId());
@@ -175,49 +165,6 @@ public class ChfListener implements Listener {
 		public String getTargetName() {
 			Entity target = this.event.getSpectatorTarget();
 			return target instanceof Player p ? p.getName() : null;
-		}
-
-		@Override
-		public Object _GetObject() {
-			return this.event;
-		}
-	}
-
-	/** chf_block_destroy 이벤트의 BindableEvent 래퍼 — _GetObject 가 Bukkit Cancellable 이라 CH cancel() 이 그대로 먹는다. */
-	public static class BlockDestroyBindable implements BindableEvent {
-
-		private final BlockDestroyEvent event;
-
-		BlockDestroyBindable(BlockDestroyEvent event) {
-			this.event = event;
-		}
-
-		/** 부서지기 전 재질 이름(예: SWEET_BERRY_BUSH) */
-		public String getBlockName() {
-			return this.event.getBlock().getType().name();
-		}
-
-		/** 부서지기 전 블록 데이터 글(예: minecraft:sweet_berry_bush[age=2]) */
-		public String getBlockData() {
-			return this.event.getBlock().getBlockData().getAsString();
-		}
-
-		/** 부서진 뒤 놓일 블록 데이터 글(보통 minecraft:air) */
-		public String getNewData() {
-			return this.event.getNewState().getAsString();
-		}
-
-		public String getWorldName() {
-			return this.event.getBlock().getWorld().getName();
-		}
-
-		public MCLocation getLocation() {
-			Block block = this.event.getBlock();
-			return new BukkitMCLocation(block.getLocation());
-		}
-
-		public boolean willDrop() {
-			return this.event.willDrop();
 		}
 
 		@Override

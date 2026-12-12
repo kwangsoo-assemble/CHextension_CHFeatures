@@ -3,6 +3,12 @@
 버전은 `pom.xml` + `Extension.java`(SimpleVersion) 동기. 규칙은 CLAUDE.md의 "업데이트 규칙" 참고.
 (0.4.2 이전 이력은 소급 정리한 것 — 이후 버전부터는 업데이트 시점에 기록할 것)
 
+## 0.18.0+26.4 (`26.4` 가지)
+
+- **지움** CommandHelper 포크 3.3.5.3 코어로 옮긴 것 — `get_heightmap_highest_block_at` → 코어 `get_highest_block_at(…, heightmap)` · `chf_pcooldown` · `chf_set_pcooldown` → 코어 `pcooldown` · `set_pcooldown`(쿨타임 그룹 키) · `chf_get_entity_data` · `chf_set_entity_data` → `get_entity_data` · `set_entity_data`(옛 `chfeatures:data` 를 읽고 쓸 때 옮겨 담는다) · `chf_heal` → `heal_entity` · `chf_get_tracked_by` → `get_tracked_by` · `chf_collision_top` → `get_collision_top` · `chf_play_hurt_animation` → `play_entity_effect(…, 'HURT')` · `get_trading_inventory` · `set_trading_inventory` → 코어 같은 이름 · 이벤트 `chf_block_destroy` → 코어 `block_destroy`
+- **바뀜** `commandhelper` 3.3.5.3 에 맞춰 빌드 — ⚠ 이 판은 코어 3.3.5.3 과 짝이다(3.3.5.2 이하 위에 올리면 지운 함수가 어디에도 없다)
+- 왜: 하네스 `projects/mc_repositories/design/CH_서버코드_26.4/plan.md` §2-3 — 확장 전용이 아닌 일반 기능은 코어에 둔다
+
 ## 0.17.1+26.4 (`26.4` 가지)
 
 - **바뀜** Paper 26.4 · CommandHelper 포크(`kwangsoo-assemble/MCplugin_CommandHelper_quadaFork` 3.3.5.1) 기준으로 빌드 — pom `paper-api` 26.4.build.58-alpha · `commandhelper` 3.3.5.1(포크 full jar 를 로컬 설치) · Java release 25 · 함수 · 이벤트는 0.17.0 과 같다
