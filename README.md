@@ -56,10 +56,11 @@ Keep the FSB/MEG/Simple Voice Chat versions in line with the versions installed 
 There is a separate branch, [`26.4`](https://github.com/kwangsoo-assemble/CHextension_CHFeatures/tree/26.4), for Paper **26.4**.
 `main` (1.21.8) is unchanged, and this README is kept identical on both branches.
 
-- Functions and events are the same as on `main`. It is built against [CommandHelper quadaFork](https://github.com/kwangsoo-assemble/MCplugin_CommandHelper_quadaFork) `3.3.5.1` (Java 25 · `paper-api 26.4.build.58-alpha`).
+- General-purpose functions and events from `main` moved into the fork's 3.3.5.3 core and were removed from this branch: `get_heightmap_highest_block_at` → `get_highest_block_at(…, heightmap)`, `chf_pcooldown` / `chf_set_pcooldown` → `pcooldown` / `set_pcooldown`, `chf_get/set_entity_data` → `get/set_entity_data`, `chf_heal` → `heal_entity`, `chf_get_tracked_by` → `get_tracked_by`, `chf_collision_top` → `get_collision_top`, `chf_play_hurt_animation` → `play_entity_effect(…, 'HURT')`, `get/set_trading_inventory`, event `chf_block_destroy` → `block_destroy`.
+- ⚠ Pairs with core `3.3.5.3`. It is built against [CommandHelper quadaFork](https://github.com/kwangsoo-assemble/MCplugin_CommandHelper_quadaFork) `3.3.5.3` (Java 25 · `paper-api 26.4.build.58-alpha`).
 - Dialog text uses the fork's text rules: MiniMessage tags, and `§` codes still work.
-- Version `0.17.1+26.4` · release `v0.17.1+26.4` — not marked as "Latest".
-- Building: install the fork's full jar as `com.sk89q:commandhelper:3.3.5.1:full`, then `./mvnw package` with a Java 25 JDK.
+- Version `0.18.0+26.4` · release `v0.18.0+26.4` — not marked as "Latest".
+- Building: install the fork's full jar as `com.sk89q:commandhelper:3.3.5.3:full`, then `./mvnw package` with a Java 25 JDK.
 
 ## Building
 
@@ -146,10 +147,11 @@ FSB/MEG/Simple Voice Chat 버전은 서버 설치 버전과 일치시키고, 갱
 Paper **26.4** 용 가지 [`26.4`](https://github.com/kwangsoo-assemble/CHextension_CHFeatures/tree/26.4) 가 따로 있다.
 `main`(1.21.8)은 그대로이고, 이 README 는 두 가지에서 같다.
 
-- 함수 · 이벤트는 `main` 과 같다. [CommandHelper quadaFork](https://github.com/kwangsoo-assemble/MCplugin_CommandHelper_quadaFork) `3.3.5.1` 에 맞춰 빌드한다(Java 25 · `paper-api 26.4.build.58-alpha`).
+- `main` 의 일반 기능 함수 · 이벤트는 포크 3.3.5.3 코어로 옮겨 이 가지에서는 뺐다 — `get_heightmap_highest_block_at` → `get_highest_block_at(…, heightmap)` · `chf_pcooldown` · `chf_set_pcooldown` → `pcooldown` · `set_pcooldown` · `chf_get/set_entity_data` → `get/set_entity_data` · `chf_heal` → `heal_entity` · `chf_get_tracked_by` → `get_tracked_by` · `chf_collision_top` → `get_collision_top` · `chf_play_hurt_animation` → `play_entity_effect(…, 'HURT')` · `get/set_trading_inventory` · 이벤트 `chf_block_destroy` → `block_destroy`.
+- ⚠ 코어 `3.3.5.3` 과 짝이다. [CommandHelper quadaFork](https://github.com/kwangsoo-assemble/MCplugin_CommandHelper_quadaFork) `3.3.5.3` 에 맞춰 빌드한다(Java 25 · `paper-api 26.4.build.58-alpha`).
 - 대화창 글은 포크의 텍스트 규칙을 따른다 — MiniMessage 태그 · `§` 색코드도 된다.
-- 판 `0.17.1+26.4` · 릴리스 `v0.17.1+26.4` — «Latest» 로 표시하지 않는다.
-- 빌드: 포크 full jar 를 `com.sk89q:commandhelper:3.3.5.1:full` 로 로컬 설치한 뒤 Java 25 JDK 로 `./mvnw package`.
+- 판 `0.18.0+26.4` · 릴리스 `v0.18.0+26.4` — «Latest» 로 표시하지 않는다.
+- 빌드: 포크 full jar 를 `com.sk89q:commandhelper:3.3.5.3:full` 로 로컬 설치한 뒤 Java 25 JDK 로 `./mvnw package`.
 
 ## 빌드
 
