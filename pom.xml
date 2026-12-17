@@ -3,9 +3,9 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>kr.asmbl</groupId>
     <artifactId>chfeatures</artifactId>
-    <version>0.18.0+26.4</version>
+    <version>0.18.0+26.4.1</version>
     <name>CHFeatures</name>
-    <description>Custom CommandHelper extension for Paper 26.4 (CommandHelper quadaFork 3.3.5.3)</description>
+    <description>Custom CommandHelper extension for Paper 26.4.1 (CommandHelper quadaFork 3.3.5.3)</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -101,7 +101,7 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>26.4.build.58-alpha</version>
+            <version>26.4.1.build.72-alpha</version>
         </dependency>
         <!-- libs/의 full jar를 install-file로 로컬 레포에 설치해서 사용 (README 참고) -->
         <dependency>
