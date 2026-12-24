@@ -11,6 +11,7 @@ import com.laytonsmith.core.constructs.Target;
 import com.laytonsmith.core.environments.Environment;
 import com.laytonsmith.core.exceptions.CRE.CREBadEntityException;
 import com.laytonsmith.core.exceptions.CRE.CRECastException;
+import com.laytonsmith.core.exceptions.CRE.CREIllegalArgumentException;
 import com.laytonsmith.core.exceptions.CRE.CRERangeException;
 import com.laytonsmith.core.exceptions.CRE.CREThrowable;
 import com.laytonsmith.core.exceptions.ConfigRuntimeException;
@@ -19,8 +20,11 @@ import com.laytonsmith.core.natives.interfaces.Mixed;
 
 public class ProjectileFunctions {
 
+	/** chf_set_firework_fuse 상한(틱) */
+	private static final int MAX_FUSE = 12000;
+
 	public static String docs() {
-		return "CHFeatures projectile hit functions.";
+		return "CHFeatures projectile and firework functions.";
 	}
 
 	@api
@@ -80,6 +84,67 @@ public class ProjectileFunctions {
 					+ " piercing work as vanilla. Scales 1..16; 1 and 1, or null, clears it. All projectile types count"
 					+ " (fishing hooks too). Kept in memory only: set it again after a server restart or extension reload."
 					+ " An unloaded entity keeps its setting and works again when its chunk loads.";
+		}
+
+		@Override
+		public Version since() {
+			return MSVersion.V3_3_5;
+		}
+	}
+
+	@api
+	public static class chf_set_firework_fuse extends AbstractFunction {
+
+		@Override
+		public Class<? extends CREThrowable>[] thrown() {
+			return new Class[]{CREBadEntityException.class, CRECastException.class, CRERangeException.class,
+					CREIllegalArgumentException.class};
+		}
+
+		@Override
+		public boolean isRestricted() {
+			return true;
+		}
+
+		@Override
+		public Boolean runAsync() {
+			return false;
+		}
+
+		@Override
+		public Mixed exec(Target t, Environment environment, Mixed... args) throws ConfigRuntimeException {
+			org.bukkit.entity.Entity entity = (org.bukkit.entity.Entity) Static.getEntity(args[0], t).getHandle();
+			if(!(entity instanceof org.bukkit.entity.Firework firework)) {
+				throw new CREIllegalArgumentException("The given entity is not a firework rocket.", t);
+			}
+			int ticks = ArgumentValidation.getInt32(args[1], t);
+			if(ticks < 0 || ticks > MAX_FUSE) {
+				throw new CRERangeException("The fuse must be between 0 and " + MAX_FUSE + " ticks.", t);
+			}
+			firework.setTicksToDetonate(firework.getTicksFlown() + ticks);
+			return CVoid.VOID;
+		}
+
+		@Override
+		public String getName() {
+			return "chf_set_firework_fuse";
+		}
+
+		@Override
+		public Integer[] numArgs() {
+			return new Integer[]{2};
+		}
+
+		@Override
+		public String docs() {
+			return "void {entityUUID, ticks} Sets how many ticks from now the given firework rocket explodes."
+					+ " 0 explodes it on its next tick. To make a rocket explode right where it is spawned, call this"
+					+ " in the closure of spawn_entity(), after set_entity_spec(): the effects are then sent to clients"
+					+ " together with the rocket. (Effects set after spawning, as launch_firework() does, reach clients"
+					+ " too late for an immediate explosion, which then shows only white smoke.)"
+					+ " set_entity_spec() with strength or effects picks a new random fuse, so call this after it."
+					+ " Throws IllegalArgumentException if the entity is not a firework rocket and RangeException"
+					+ " if ticks is not between 0 and 12000.";
 		}
 
 		@Override

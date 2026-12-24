@@ -53,6 +53,8 @@ GitHub `kwangsoo-assemble/CHextension_CHFeatures`(공개 · MIT · 2026-10-12) �
   `hl_tape(kind, data)`(서버 테이프 `ch` 줄 · 메모리에 넣고 바로 돌아온다 · 없으면 아무것도 안 함) · `hl_reply(id, data)` ·
   이벤트 `hl_request`(id/kind/args · 프리필터 kind) · 값 변환 `HlJson`(던지지 않는다) · 하네스 `클라_MCP_자가_체크` D14
 
+- 폭죽(0.19.0): `chf_set_firework_fuse(entity, ticks)` — 지금부터 터질 때까지 틱 · 0 = 다음 틱 · 그 자리에서 터뜨리려면 `spawn_entity` 클로저 안에서 `set_entity_spec` 뒤에
+
 - 투사체 판정(0.15.0 · 0.15.1): `chf_set_projectile_hitbox(entity, w, h)` / `(entity, null)` — 서버 히트박스는 그대로 · 매 틱 등록 몹이 있는 월드의 투사체 선분 ↔ 넓힌 상자(빠르기 무관 · 가까운 상자부터) ·
   맞으면 Paper `Projectile#hitEntity`(ProjectileHitboxBridge) · 낚시찌 포함 · 메모리에만(재시작 뒤 다시)
 

@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>kr.asmbl</groupId>
     <artifactId>chfeatures</artifactId>
-    <version>0.18.0+26.4.1</version>
+    <version>0.19.0+26.4.1</version>
     <name>CHFeatures</name>
     <description>Custom CommandHelper extension for Paper 26.4.1 (CommandHelper quadaFork 3.3.5.3)</description>
 

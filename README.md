@@ -8,7 +8,7 @@ This extension was written with an AI coding assistant (Claude Code) and checked
 
 | | 26.4.1 (`main`) | 1.21.8 ([`1.21.8`](https://github.com/kwangsoo-assemble/CHextension_CHFeatures/tree/1.21.8) branch) |
 |---|---|---|
-| Version | `0.18.0+26.4.1` | `0.17.0` |
+| Version | `0.19.0+26.4.1` | `0.17.0` |
 | Server API | `paper-api 26.4.1.build.72-alpha` | Paper API 1.21.8-R0.1-SNAPSHOT |
 | CommandHelper | [CommandHelper quadaFork](https://github.com/kwangsoo-assemble/MCplugin_CommandHelper_quadaFork) `3.3.5.3` | CommandHelper 3.3.5-SNAPSHOT (letsbuild.net Jenkins build) |
 | Java | 25 | 21+ |

@@ -3,6 +3,13 @@
 버전은 `pom.xml` + `Extension.java`(SimpleVersion) 동기. 규칙은 CLAUDE.md의 "업데이트 규칙" 참고.
 (0.4.2 이전 이력은 소급 정리한 것 — 이후 버전부터는 업데이트 시점에 기록할 것)
 
+## 0.19.0+26.4.1
+
+- **추가** `chf_set_firework_fuse(entity, ticks)` → void — 폭죽 로켓이 지금부터 몇 틱 뒤에 터질지 정한다(0 ~ 12000 · 0 = 다음 틱) · Paper `Firework#setTicksToDetonate`(쏜 때부터 센다)에 지금까지 난 틱을 더해 넘긴다
+  - 세운 자리에서 바로 터뜨리려면 `spawn_entity` 의 클로저 안에서 `set_entity_spec`(효과) **뒤에** 부른다 — 클로저는 월드에 넣기 전에 돌아 효과가 로켓과 함께 클라에 간다 · `set_entity_spec` 은 도화선을 새로 뽑으므로 순서를 지킨다
+  - 왜: 코어 `launch_firework` 의 세기 -1 은 세운 뒤에 효과를 넣고 터뜨려 클라가 색을 모른 채 터진다(흰 연기만) — 생일라이브 완성 연출 · 🙋 «소환된 폭죽 엔티티 바로 터트리는 함수같은게 필요하다면 … 함수 추가해도 좋아»
+  - 기울이기는 코어 `set_entity_velocity` 로 된다 — `BURST` 불꽃은 로켓 속도의 절반을 물려받는다
+
 ## 0.18.0+26.4 (`26.4` 가지)
 
 - **지움** CommandHelper 포크 3.3.5.3 코어로 옮긴 것 — `get_heightmap_highest_block_at` → 코어 `get_highest_block_at(…, heightmap)` · `chf_pcooldown` · `chf_set_pcooldown` → 코어 `pcooldown` · `set_pcooldown`(쿨타임 그룹 키) · `chf_get_entity_data` · `chf_set_entity_data` → `get_entity_data` · `set_entity_data`(옛 `chfeatures:data` 를 읽고 쓸 때 옮겨 담는다) · `chf_heal` → `heal_entity` · `chf_get_tracked_by` → `get_tracked_by` · `chf_collision_top` → `get_collision_top` · `chf_play_hurt_animation` → `play_entity_effect(…, 'HURT')` · `get_trading_inventory` · `set_trading_inventory` → 코어 같은 이름 · 이벤트 `chf_block_destroy` → 코어 `block_destroy`
